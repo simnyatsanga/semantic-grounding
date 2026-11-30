@@ -17,7 +17,8 @@ import pandas as pd
 # In[30]:
 
 
-device = "cuda:0"
+# device = "cuda:0"
+device = "cuda:1"
 dtype = torch.float16
 
 model_id = "openai/whisper-large-v3"
@@ -55,8 +56,8 @@ pipe = pipeline(
 # In[4]:
 
 
-root_dir = Path("/home/jet/UCDavis/Gesture_Speech_Semantic_Grounding/Semantic Grounding Project/audio/segments")
-
+# root_dir = Path("/home/jet/UCDavis/Gesture_Speech_Semantic_Grounding/Semantic Grounding Project/audio/segments")
+root_dir = Path("/home/jet/UCDavis/Gesture_Speech_Semantic_Grounding/Semantic Grounding Project/audio/whole")
 
 # In[5]:
 
@@ -126,15 +127,26 @@ relative_paths = [row['relative_path'] for index, row in audio_df.iterrows()]
 
 
 start_time = time.perf_counter()
-results = pipe(
-    absolute_paths, 
-    batch_size=8, 
-    return_timestamps=True,
-    generate_kwargs={
-        "task": "transcribe", 
-        "language": "en",
-    }
-)
+#results = pipe(
+#    absolute_paths,
+#    batch_size=8, 
+#    return_timestamps="word",
+#    generate_kwargs={
+#        "task": "transcribe", 
+#        "language": "en",
+#    }
+#)
+results = []
+for path in absolute_paths:
+    res = pipe(
+            path,
+            return_timestamps="word",
+            generate_kwargs={
+                "task": "transcribe",
+                "language": "en"
+                }
+            )
+    results.append(res)
 end_time = time.perf_counter()
 elapsed_time = end_time - start_time
 print(f"Finished in {elapsed_time:.2f} seconds")
@@ -156,7 +168,7 @@ sorted_dict = sorted(file_to_transcription, key=lambda d: list(d.keys())[0])
 # In[28]:
 
 
-with open("file_to_transcription.json", "w") as f:
+with open("file_to_transcription_whole.json", "w") as f:
     json.dump(sorted_dict, f, indent=4)
 
 # Initial Results 10/30
@@ -165,7 +177,6 @@ with open("file_to_transcription.json", "w") as f:
 # potential error of 2–3% word error rate (WER) on clear audio or 7.4% WER on most english language benchmarks https://loronote.com/en/blog/how-accurate-is-whisper
 
 #---
-
 
 
 

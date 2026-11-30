@@ -1,2 +1,11 @@
+Semantic Grounding Project/
 
-.ipynb_checkpoints
+temp/
+
+.env
+.env.*
+venv/
+.venv/
+.ipynb_checkpoints/
+
+Gesture_Category_to_Word_Similiarity_Matrix/
