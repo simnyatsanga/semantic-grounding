@@ -30,6 +30,6 @@ Text Embedding model (BAAI/bge-m3): https://huggingface.co/BAAI/bge-m3
 ## Plots
 - Gesture_Category_to_Word_Frequencey_plots - created in 2_data_preprocessing.ipynb.  Histograms.  One for each gesture category. y-axis is number of occurences, x-axis is word.  Shows the words from the audio and video files that were annotated for that gesture category.  Shows which words appear in which gesture category and the frequency.
 
-- Gesture_Category_to_Word_Similiarity_Matrix - created in word_similarity.ipynb. Heatmaps. One for each gesture category. Compares each word with all other words in the gesture category using cosine similarity. 
+- Gesture_Category_to_Word_Similiarity_Matrix - created in word_similarity.ipynb. Heatmaps. One for each gesture category. Compares each word with all other words in the gesture category using cosine similarity. (Not in this repo, can be found in shared google drive folder.)
 
 - Gesture_Category_to_Similarity_Score_Plots - created in word_similarity.ipynb.  Histogram. y-axis is the similarity score; the x-axis is every gesture category.  Shows which gesture categories have words that have high similarity with each other.
